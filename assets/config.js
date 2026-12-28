@@ -8,16 +8,16 @@ window.SITE = {
   footWord: "JOLIE",            // giant word cropped at the very bottom of the page
   year: 2026,
   roles: ["Retoucher", "Art Director", "Photographer", "Designer"],
-  email: "",                    // ⚠ add your real email, e.g. "you@gmail.com" (button stays hidden while empty)
-  instagram: "",                // e.g. "https://instagram.com/yourname"  (leave "" to hide)
-  behance: "",                  // e.g. "https://behance.net/yourname"    (leave "" to hide)
-  phone: "",                    // optional, leave "" to hide
+  email: "htthuyen1999@gmail.com",   // button stays hidden if empty
+  instagram: "https://www.instagram.com/j.anhh11/",   // leave "" to hide
+  behance: "https://www.behance.net/anhjolie99",      // leave "" to hide
+  phone: "0933 117 380",        // shown in the About contact block only
   available: true,
 
   // [name shown, project it opens]
   brands: [["JEMMIA", "jemmia"], ["HUBLOT", "hublot"], ["Harper’s BAZAAR", "harpers-bazaar"], ["PNJ", "pnj"],
            ["Paula’s Choice", "paulas-choice"], ["CAO Fine Jewellery", "cao-fine"], ["ANJO", "anjo"],
-           ["Lê Thanh Hoà", "le-thanh-hoa"], ["TONNY", "tonny-show"], ["MOORIS", "mooris"], ["Glamdoll", "glamdoll"],
+           ["Lê Thanh Hoà", "le-thanh-hoa"], ["TONYY", "tonny-show"], ["MOORIS", "mooris"], ["Glamdoll", "glamdoll"],
            ["DATT", "datt"], ["THAT", "that"], ["Ngọc Thẩm", "ngoc-tham"], ["Cocolens", "cocolens"]],
 
   // img = photo number from tools/build_images.py (all warm gold/amber to match the yellow theme)

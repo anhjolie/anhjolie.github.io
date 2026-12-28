@@ -8,7 +8,7 @@ window.PROJECTS = [
   ],
   "tags": [
    "Jewelry",
-   "Retouch"
+   "Retouching"
   ],
   "blurb": "High-jewelry portraits and product retouching in a deep emerald palette.",
   "cover": 2,
@@ -242,7 +242,7 @@ window.PROJECTS = [
  },
  {
   "slug": "harpers-bazaar",
-  "title": "Harper's Bazaar",
+  "title": "Harper’s Bazaar",
   "cats": [
    "editorial"
   ],
@@ -363,7 +363,7 @@ window.PROJECTS = [
  },
  {
   "slug": "paulas-choice",
-  "title": "Paula's Choice",
+  "title": "Paula’s Choice",
   "cats": [
    "beauty",
    "design"
@@ -418,7 +418,7 @@ window.PROJECTS = [
    "Lookbook",
    "Show"
   ],
-  "blurb": "Lookbook, runway-show and editorial images for the designer's seasonal collections.",
+  "blurb": "Lookbook, runway-show and editorial images for the designer’s seasonal collections.",
   "cover": 0,
   "images": [
    {
@@ -566,7 +566,7 @@ window.PROJECTS = [
    "Watches",
    "Still life"
   ],
-  "blurb": "Conceptual watch visuals — lava, ash and cracked stone worlds built around each timepiece.",
+  "blurb": "Conceptual watch visuals — lava, ash and cracked-stone worlds built around each timepiece.",
   "cover": 3,
   "images": [
    {
@@ -629,7 +629,7 @@ window.PROJECTS = [
    "Couture",
    "Lookbook"
   ],
-  "blurb": "Couture collection imagery — sculpted gowns and tailoring against moody painterly backdrops.",
+  "blurb": "Couture collection imagery — sculpted gowns and tailoring against moody, painterly backdrops.",
   "cover": 5,
   "images": [
    {
@@ -741,7 +741,7 @@ window.PROJECTS = [
    "Concept",
    "Editorial"
   ],
-  "blurb": "A fantasy editorial — red silk, sculpted armor and chain-mail under a burning sky.",
+  "blurb": "A fantasy editorial — red silk, sculpted armor and chainmail under a burning sky.",
   "cover": 2,
   "images": [
    {
@@ -844,7 +844,7 @@ window.PROJECTS = [
   ],
   "tags": [
    "Fashion",
-   "Retouch"
+   "Retouching"
   ],
   "blurb": "Fashion e-commerce and campaign images across two seasons — studio reds and garden pinks.",
   "cover": 4,
@@ -961,7 +961,7 @@ window.PROJECTS = [
  },
  {
   "slug": "tonny-show",
-  "title": "TONNY Show",
+  "title": "TONYY Show",
   "cats": [
    "fashion",
    "design"
@@ -1088,7 +1088,7 @@ window.PROJECTS = [
    "Editorial",
    "Concept"
   ],
-  "blurb": "A New Year's-Eve editorial with dramatic red-and-black staging and sculptural couture.",
+  "blurb": "A New Year’s Eve editorial with dramatic red-and-black staging and sculptural couture.",
   "cover": 3,
   "images": [
    {
@@ -1193,7 +1193,7 @@ window.PROJECTS = [
    "Lookbook",
    "Studio"
   ],
-  "blurb": "Studio lookbook in warm neutrals — a full women's collection, look by look.",
+  "blurb": "Studio lookbook in warm neutrals — a full women’s collection, look by look.",
   "cover": 15,
   "images": [
    {
@@ -1707,9 +1707,9 @@ window.PROJECTS = [
   ],
   "tags": [
    "Beauty",
-   "Retouch"
+   "Retouching"
   ],
-  "blurb": "Beauty portraits on a deep red set — skin, light and colour carefully retouched.",
+  "blurb": "Beauty portraits on a deep red set — skin, light and color carefully retouched.",
   "cover": 2,
   "images": [
    {
@@ -1966,7 +1966,7 @@ window.PROJECTS = [
    "editorial"
   ],
   "tags": [
-   "Retouch",
+   "Retouching",
    "Before / After"
   ],
   "blurb": "Portrait retouching. Each pair shows the original frame followed by the finished image.",
