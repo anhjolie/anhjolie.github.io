@@ -14,9 +14,9 @@
   document.title = S.name + " — Web & Graphic Designer";
   var copy = "© " + S.name + " " + S.year;
   $("#copy").textContent = copy; $("#footName").textContent = copy;
-  // giant hero title: one block per line, © after the last one
-  $("#wordmark").innerHTML = S.heroLines.map(function (l, i) {
-    return '<span class="ln">' + esc(l) + (i === S.heroLines.length - 1 ? '<span class="c">©</span>' : "") + "</span>";
+  // giant hero title: one block per line
+  $("#wordmark").innerHTML = S.heroLines.map(function (l) {
+    return '<span class="ln">' + esc(l) + "</span>";
   }).join("");
   $("#wordmark").setAttribute("aria-label", "I’m " + S.name);
   $("#bigWord").innerHTML = '<span>' + esc(S.footWord) + '</span>';
