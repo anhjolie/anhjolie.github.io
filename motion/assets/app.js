@@ -34,27 +34,21 @@
     return bySlug[b[1]] ? '<a href="#project/' + b[1] + '" data-open="' + b[1] + '">' + esc(b[0]) + "</a>" : "<span>" + esc(b[0]) + "</span>";
   }).join("");
 
-  /* ── expertise ── */
-  var icons = [
-    '<path d="M4 20 20 4M9 4h11v11" stroke="#000" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none"/>',
-    '<circle cx="12" cy="12" r="3" stroke="#000" stroke-width="1.7" fill="none"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3" stroke="#000" stroke-width="1.7" stroke-linecap="round"/>',
-    '<rect x="3.5" y="7" width="17" height="12" rx="3" stroke="#000" stroke-width="1.7" fill="none"/><circle cx="12" cy="13" r="3.2" stroke="#000" stroke-width="1.7" fill="none"/><path d="M8.5 7 10 4.5h4L15.5 7" stroke="#000" stroke-width="1.7" stroke-linejoin="round" fill="none"/>',
-    '<path d="M4 5h16v10H4zM8 19h8M12 15v4" stroke="#000" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none"/>'
-  ];
-  var skills = [];
-  S.expertise.forEach(function (e) {
-    var imgs = (e.gallery || []).map(function (n) { return window.IMG && window.IMG[n]; }).filter(Boolean);
-    if (!e.slug || !imgs.length) return;
-    var sp = { slug: "skill-" + e.slug, title: e.t, tags: ["Selected work"], blurb: e.blurb || e.d, images: imgs, skill: true };
-    skills.push(sp); bySlug[sp.slug] = sp;
-  });
-  $("#expertise").innerHTML = S.expertise.map(function (e, i) {
-    var im = window.IMG && window.IMG[e.img];
-    var pic = im ? '<div class="pic"><img src="' + im.t + '" width="' + im.w + '" height="' + im.h + '" alt="" loading="lazy"></div>' : "";
-    var inner = pic + '<span class="ico"><svg width="18" height="18" viewBox="0 0 24 24">' + icons[i % icons.length] + '</svg></span><div class="txt"><h3>' + esc(e.t) + "</h3><p>" + esc(e.d) + '</p>' + (bySlug["skill-" + e.slug] ? '<span class="more-link">View selected work →</span>' : "") + "</div>";
-    return bySlug["skill-" + e.slug]
-      ? '<a class="card-x reveal" href="#project/skill-' + e.slug + '" data-open="skill-' + e.slug + '">' + inner + "</a>"
-      : '<article class="card-x reveal">' + inner + "</article>";
+  /* ── expertise: four cards, each opening its page ── */
+  var view = window.FGView;
+  function cardPicture(e) {
+    if (e.cover) return '<div class="pic">' + view.picture(e.cover, 0, false, true, "") + "</div>";
+    var c = e.comp;
+    var boxes = c.boxes.map(function (b) {
+      return '<span style="left:' + (b[1] / c.w * 100) + "%;top:" + (b[2] / c.h * 100) + "%;width:" + (b[3] / c.w * 100) + "%;height:" + (b[4] / c.h * 100) + '%">' + view.picture(b[0], 0, false, b[3] > 180, "") + "</span>";
+    }).join("");
+    var welcome = !c.welcome ? "" : '<svg viewBox="0 0 616 616" aria-hidden="true"><rect width="616" height="616" fill="#000" opacity=".2"/><g fill="#fff" font-family="Instrument Sans, sans-serif" font-weight="500">' +
+      '<text x="96" y="37" font-size="17">.studios</text><text x="24" y="236" font-size="11">(Welcome)</text><text x="22" y="288" font-size="48">Welcome to</text><text x="150" y="340" font-size="48">LABID.studios</text></g></svg>';
+    return '<div class="pic"><div class="comp" style="aspect-ratio:' + c.w + "/" + c.h + '">' + boxes + welcome + "</div></div>";
+  }
+  $("#expertise").innerHTML = S.expertise.map(function (e) {
+    return '<a class="card-x reveal" href="#project/' + e.open + '" data-open="' + e.open + '">' + cardPicture(e) +
+      '<div class="txt"><p class="short">' + esc(e.short) + "</p><h3>" + esc(e.t) + "</h3><p>" + esc(e.d) + '</p><span class="more-link">View selected work →</span></div></a>';
   }).join("");
 
   /* ── scroll reveal + nav spy ── */
@@ -63,7 +57,7 @@
   }, { rootMargin: "0px 0px -8% 0px", threshold: .06 }) : null;
   function observe() { $$(".reveal:not(.in)").forEach(function (el) { io ? io.observe(el) : el.classList.add("in"); }); }
 
-  var links = $$(".pill a"), spyIds = ["top", "work", "about", "contact"];
+  var links = $$("#pill a"), spyIds = ["top", "work", "about", "contact"];
   function spy() {
     var y = window.scrollY + window.innerHeight * .35, cur = "top";
     spyIds.forEach(function (id) { var el = document.getElementById(id); if (el && el.offsetTop <= y) cur = id; });
@@ -73,19 +67,24 @@
   addEventListener("scroll", spy, { passive: true }); spy();
 
   /* ── project dialog ── */
-  var dlg = $("#proj"), cur = null, pushed = false;
+  var dlg = $("#proj"), cur = null, pushed = false, wide = matchMedia("(min-width: 961px)");
   function openProject(slug, pushHash) {
     var p = bySlug[slug]; if (!p) return;
     cur = p;
+    var page = p.page, full = wide.matches;
+    dlg.classList.toggle("fg-on", full);
+    dlg.classList.toggle("has-hero", full && !!page.hero);
     $("#projTags").textContent = p.tags.join(" · ");
     $("#projTitle").textContent = p.title;
     $("#projBlurb").textContent = p.blurb;
-    $("#gal").innerHTML = p.images.map(function (im, i) {
+    $("#fgHero").innerHTML = full && page.hero ? view.hero(page, p.title, p.sub, p.role) : "";
+    $("#gal").className = full ? "fg-wrap" : "gal";
+    $("#gal").innerHTML = full ? view.canvas(page, p.title) : p.images.map(function (im, i) {
       return '<button class="g-item" data-i="' + i + '" aria-label="View image ' + (i + 1) + '"><img src="' + im.t + '" width="' + im.w + '" height="' + im.h + '" alt="' + esc(p.title) + " — image " + (i + 1) + '" loading="lazy"></button>';
     }).join("");
-    var group = p.skill ? skills : P;
-    var idx = group.indexOf(p), prev = group[(idx - 1 + group.length) % group.length], next = group[(idx + 1) % group.length];
+    var prev = bySlug[page.prev], next = bySlug[page.next];
     $("#projNav").innerHTML = '<button data-open="' + prev.slug + '"><small>← Previous</small><b>' + esc(prev.title) + '</b></button><button data-open="' + next.slug + '"><small>Next →</small><b>' + esc(next.title) + "</b></button>";
+    watchVideos();
     if (!dlg.open) { dlg.showModal(); document.documentElement.style.overflow = "hidden"; }
     dlg.scrollTop = 0;
     if (pushHash !== false) {
@@ -110,8 +109,47 @@
     if (o) { e.preventDefault(); openProject(o.dataset.open); }
   });
   $("#gal").addEventListener("click", function (e) {
-    var b = e.target.closest(".g-item"); if (b) openViewer(+b.dataset.i);
+    var b = e.target.closest("[data-i]"); if (b) return openViewer(+b.dataset.i);
+    var j = e.target.closest("[data-jump]");
+    if (j) {
+      var to = Array.prototype.filter.call($("#gal").querySelectorAll("[data-sec]"), function (el) { return el.dataset.sec === j.dataset.jump; })[0];
+      if (to) dlg.scrollTo({ top: dlg.scrollTop + to.getBoundingClientRect().top - 96, behavior: "smooth" });
+    }
   });
+
+  /* ── menu inside the project and All Projects pages: close them, then go to the section ── */
+  $$(".pill-in a").forEach(function (a) {
+    a.addEventListener("click", function (e) {
+      e.preventDefault();
+      pushed = false;
+      history.replaceState(null, "", location.pathname + location.search);
+      $$("dialog[open]").forEach(function (d) { d.close(); });
+      document.documentElement.style.overflow = "";
+      if (a.dataset.go === "top") scrollTo({ top: 0, behavior: "smooth" });
+      else document.getElementById(a.dataset.go).scrollIntoView({ behavior: "smooth" });
+    });
+  });
+
+  /* ── video: silent while on screen, sound only after a click ── */
+  var seen = "IntersectionObserver" in window ? new IntersectionObserver(function (es) {
+    es.forEach(function (e) {
+      if (e.isIntersecting) e.target.play().catch(function () {});
+      else { quiet(e.target); e.target.pause(); }
+    });
+  }, { root: dlg, threshold: .35 }) : null;
+  function quiet(v) { v.muted = true; v.parentNode.querySelector("span").textContent = "Sound off"; }
+  function watchVideos() {
+    if (seen) seen.disconnect();
+    $$("#gal video").forEach(function (v) { v.muted = true; if (seen) seen.observe(v); });
+  }
+  $("#gal").addEventListener("click", function (e) {
+    var b = e.target.closest(".fg-v"); if (!b) return;
+    var v = b.querySelector("video");
+    v.muted = !v.muted;
+    b.querySelector("span").textContent = v.muted ? "Sound off" : "Sound on";
+    v.play().catch(function () {});
+  });
+  dlg.addEventListener("close", function () { $$("#gal video").forEach(function (v) { quiet(v); v.pause(); }); });
 
   /* ── image viewer ── */
   var vw = $("#viewer"), vi = 0;

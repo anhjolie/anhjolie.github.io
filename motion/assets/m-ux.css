@@ -1,0 +1,94 @@
+/* Sections below the first screen, following the Figma portfolio. */
+
+/* ── project strip ── */
+#filters button:hover { background: var(--y); color: #000; }
+.strip { position: relative; overflow: hidden; cursor: grab; touch-action: pan-y; user-select: none; }
+.strip:active { cursor: grabbing; }
+.strip::before, .strip::after { content: ""; position: absolute; z-index: 2; top: 0; bottom: 0; width: 80px; pointer-events: none; }
+.strip::before { left: 0; background: linear-gradient(90deg, #0e0e0e, rgba(14,14,14,0)); }
+.strip::after { right: 0; background: linear-gradient(270deg, #0e0e0e, rgba(14,14,14,0)); }
+.rail { display: flex; gap: 20px; width: max-content; will-change: transform; }
+.slide { display: block; flex: none; width: clamp(290px, 35.5vw, 560px); }
+.slide .shot { position: relative; display: flex; aspect-ratio: 1.8 / 1; border-radius: 14px; overflow: hidden; background: #1d1d1d; }
+.slide .shot img { flex: 1; min-width: 0; height: 100%; object-fit: cover; object-position: 50% 30%; transition: flex-grow .5s cubic-bezier(.2,.7,.2,1); }
+.slide:hover .shot img:hover { flex-grow: 1.6; }
+.slide .count { position: absolute; right: 12px; top: 12px; padding: 5px 11px; border-radius: 999px; background: #fff; color: #000; font-size: 12px; font-weight: 500; }
+.slide h3 { font-size: 15px; font-weight: 500; margin-top: 13px; }
+.slide .cat { font-size: 12.5px; color: #8e8e8a; margin-top: 2px; }
+.arrows { display: flex; justify-content: flex-end; gap: 8px; margin-top: 20px; }
+.arrows button { width: 46px; height: 46px; border-radius: 50%; border: 1px solid rgba(255,255,255,.28); font-size: 24px; line-height: 1; transition: background .2s, color .2s; }
+.arrows button:hover { background: #fff; color: #000; }
+
+/* ── about ── */
+.about h2 { font-size: clamp(22px, 1.9vw, 30px); letter-spacing: -.03em; font-weight: 500; margin-bottom: 18px; }
+.about dl { display: grid; grid-template-columns: 110px 1fr; gap: 16px 14px; margin: 0 0 46px; font-size: 14px; line-height: 1.6; }
+.about dl.tight { gap: 4px 14px; }
+.about dt { color: var(--muted); font-size: 12.5px; padding-top: 2px; }
+.about dd { margin: 0; color: #444; }
+.about dd b { display: block; color: var(--ink); font-size: 16.5px; font-weight: 500; }
+.about dd a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.about-r .bio { color: var(--ink); font-weight: 600; font-size: 16px; margin-bottom: 34px; }
+.about-r dl { margin-bottom: 0; }
+
+/* ── skill cards ── */
+.head-row .arrows { margin: 0; }
+.head-row .arrows button { border-color: var(--line); background: var(--soft); font-size: 22px; }
+.head-row .arrows button:hover { background: var(--ink); color: #fff; }
+.head-side { display: grid; justify-items: end; gap: 14px; }
+#expertise { display: flex; gap: 8px; height: clamp(420px, 36vw, 560px); }
+#expertise .card-x { flex: 1 1 0; min-width: 0; padding: 0; overflow: hidden; border-radius: 14px; background: #111; transition: flex-grow .55s cubic-bezier(.2,.7,.2,1); }
+#expertise .card-x:hover { transform: none; background: #111; }
+#expertise .card-x.on { flex-grow: 3.6; }
+#expertise .pic { position: absolute; inset: 0; aspect-ratio: auto; border-radius: 0; }
+#expertise .ico { display: none; }
+#expertise .txt { position: absolute; left: 0; right: 0; bottom: 0; padding: 70px 20px 20px; color: #fff; background: linear-gradient(transparent, rgba(0,0,0,.82)); }
+#expertise .txt p, #expertise .more-link { display: none; }
+#expertise .txt h3 { margin: 0; font-size: 15px; }
+#expertise .on .txt h3 { font-size: 22px; margin-bottom: 6px; }
+#expertise .on .txt p { display: block; color: rgba(255,255,255,.82); max-width: 380px; }
+#expertise .on .more-link { display: inline-block; color: #fff; border-color: rgba(255,255,255,.5); }
+
+/* ── project tiles, category pop-up, all projects ── */
+.tile { display: block; min-width: 0; color: var(--ink); }
+.tile .ph { display: block; aspect-ratio: 4 / 5; border-radius: 12px; overflow: hidden; background: #eee; }
+.tile .ph img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 15%; transition: transform .9s cubic-bezier(.2,.7,.2,1); }
+.tile:hover .ph img { transform: scale(1.05); }
+.tile.logo .ph { background: #fff; border: 1px solid var(--line); }
+.tile.logo .ph img { object-fit: contain; object-position: center; }
+.tile .meta { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 12px; font-size: 13px; line-height: 1.4; }
+.tile .meta b { display: block; font-weight: 500; }
+.tile .meta small { display: block; color: var(--muted); font-size: 12px; }
+.tile .meta em { display: inline-block; margin-top: 6px; padding: 3px 9px; border-radius: 999px; background: var(--soft); font-style: normal; font-size: 10.5px; }
+
+#cat { width: min(1000px, calc(100vw - 48px)); max-height: calc(100dvh - 48px); border-radius: 18px; background: #fff; overflow-y: auto; }
+.cat-box { padding: 30px 32px 36px; }
+.cat-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+.cat-head h2 { font-size: clamp(24px, 2.6vw, 34px); letter-spacing: -.04em; font-weight: 600; }
+.cat-head button { width: 36px; height: 36px; border-radius: 50%; background: var(--soft); }
+.cat-list { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.cat-list[data-n="1"] { grid-template-columns: minmax(0, 420px); }
+.cat-list[data-n="2"] { grid-template-columns: repeat(2, 1fr); }
+.cat-list[data-n="4"] { grid-template-columns: repeat(4, 1fr); }
+.cat-list[data-n="4"] .meta { grid-template-columns: 1fr; }
+
+#all { width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; background: #fff; overflow-y: auto; overscroll-behavior: contain; }
+.group { margin-bottom: 70px; }
+.group-head { display: flex; justify-content: space-between; align-items: baseline; gap: 20px; border-top: 1px solid var(--line); padding-top: 18px; margin-bottom: 22px; }
+.group-head h3 { font-size: clamp(20px, 2vw, 28px); font-weight: 500; letter-spacing: -.03em; }
+.group-head p { font-size: 13px; color: var(--muted); }
+.group-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px 16px; }
+.tile.big { grid-column: 1 / -1; }
+.tile.big .ph { display: flex; aspect-ratio: 16 / 9; }
+.tile.big .ph img { flex: 1; min-width: 0; }
+
+/* brand names: darker, as in the Figma file */
+.clients-list { color: #6b6b67; }
+
+/* ── footer name ── */
+.big-word { font-size: clamp(56px, 15.2vw, 260px); line-height: 1; height: auto; overflow: visible; }
+
+@media (max-width: 960px) {
+  #expertise { flex-direction: column; height: auto; }
+  #expertise .card-x, #expertise .card-x.on { flex: none; height: 240px; }
+  .group-grid, .cat-list, .cat-list[data-n] { grid-template-columns: repeat(2, 1fr); }
+}

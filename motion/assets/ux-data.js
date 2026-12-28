@@ -1,110 +1,77 @@
-// Turns the shared project list into the UX/UI selection (same order and roles as the Figma portfolio).
+// What the home page, the category menus and "All Projects" show — same pictures and order as the Figma portfolio.
 (function () {
   "use strict";
-  var IMG = window.IMG, P = window.PROJECTS, S = window.SITE;
-
-  // LABID stills, cut from the user's own screen recordings
-  var labid = [1, 2, 3, 4, 5, 6, 7, 8].map(function (n) {
-    var k = "labid-still-" + n, base = "assets/img/labid/0" + n;
-    IMG[k] = { t: base + "-t.jpg", f: base + ".jpg", w: 1600, h: 900 };
-    return IMG[k];
-  });
-  // skill card: the welcome screen without its own headline, so the card title stays readable
-  IMG["labid-card"] = { t: "assets/img/labid/card.jpg", f: "assets/img/labid/card.jpg", w: 1600, h: 621 };
-  IMG["labid-logo"] = { t: "assets/img/labid/logo.png", f: "assets/img/labid/logo.png", w: 1200, h: 1200 };
+  var F = window.FIGMA, S = window.SITE;
+  var IMG = window.IMG = F.img;
 
   var by = {};
-  P.forEach(function (p) { by[p.slug] = p; });
-  by.labid = { slug: "labid", title: "LABID.studios", cover: 1, images: labid,
-    blurb: "Website design for a fashion and art compound — layout, type and colour in Figma." };
-  by.branding = { slug: "branding", title: "Branding", cover: 0, images: [IMG["labid-logo"]],
-    blurb: "Logo design and brand identity." };
-
-  // [slug, subtitle, my role]
-  var list = [
-    ["labid", "Website", "Web Designer"],
-    ["cao-fine", "Oriental Flourish", "Retoucher"],
-    ["jemmia", "Phúc Duyên Khởi Vận, Ace of Fire", "High-end Jewelry Retoucher"],
-    ["ngoc-tham", "Sắc Hương Độc Bản", "Retoucher"],
-    ["pnj", "Family Infinity", "High-end Jewelry Retoucher"],
-    ["le-thanh-hoa", "Golden Heritage", "Production Coordinator · Retoucher"],
-    ["glamdoll", "Lookbook", "Lookbook Retoucher"],
-    ["that", "Lookbook", "Lookbook Retoucher"],
-    ["paulas-choice", "BHA/AHA Body Lotion", "On Set · Product Retoucher"],
-    ["chi-pu-beauty", "Beauty portraits", "Beauty Retoucher"],
-    ["cocolens", "Pinkscap", "Beauty Retoucher"],
-    ["harpers-bazaar", "Echoes of Olympus", "Assistant Art Director"],
-    ["hublot", "WOW Magazine", "Art Assistant"],
-    ["nhu-nguyet", "Concept editorial", "Retoucher"],
-    ["dana-phuong-oanh", "Giao Thừa", "Editorial Retoucher"],
-    ["test-shoots", "Karina · Minimal Polina · Sandra", "Assistant Art Director"],
-    ["tonny-show", "Winter–Spring", "Visual Designer · Show Production, A–Z"],
-    ["branding", "Logo collection", "Logo Designer"],
-    ["social-key-visuals", "Posts & layouts", "Graphic Designer"]
-  ];
-  var titles = { "chi-pu-beauty": "Chi Pu", "social-key-visuals": "Social Media Design", "dana-phuong-oanh": "Dana & Phương Oanh" };
-
-  P.length = 0;
-  list.forEach(function (row) {
-    var p = by[row[0]];
-    if (!p) return;
-    p.title = titles[p.slug] || p.title;
-    p.sub = row[1]; p.role = row[2];
-    p.tags = [row[1], row[2], "NARC Studio"];
-    p.cats = [];
-    P.push(p);
+  var P = window.PROJECTS = Object.keys(F.pages).map(function (slug) {
+    var page = F.pages[slug];
+    var p = { slug: slug, title: page.title, sub: page.sub, role: page.role, skill: !!page.skill, page: page, cover: 0, blurb: "",
+      tags: [page.sub, page.role, "NARC Studio"].filter(function (t, i) { return t && (i < 2 || page.role); }),
+      images: page.images.map(function (h) { return IMG[h]; }) };
+    by[slug] = p;
+    return p;
   });
+
+  // a picture with its Figma crop, and the logo layer some covers carry on top
+  var pic = function (h, crop, over) { return { h: h, crop: crop || 0, over: over || 0 }; };
+  // [opens, title, subtitle, role, picture]
+  var T = function (open, title, sub, role, media) { return { open: open, title: title, sub: sub, role: role, media: media }; };
+  var tonyyCover = pic("df041e", 0, "ab32be");
 
   window.UX = {
-    groups: [
-      ["Web Design", "Website & UI design", ["labid"]],
-      ["Jewelry Brands", "Campaign & product retouching", ["cao-fine", "jemmia", "ngoc-tham", "pnj"]],
-      ["Fashion & Beauty Retouching", "Lookbook, beauty & product", ["le-thanh-hoa", "glamdoll", "that", "paulas-choice", "chi-pu-beauty", "cocolens"]],
-      ["Editorial Fashion", "Magazine & test shoots", ["harpers-bazaar", "hublot", "nhu-nguyet", "dana-phuong-oanh", "test-shoots"]],
-      ["Branding & Visual", "Show identity, logos & social posts", ["tonny-show", "branding", "social-key-visuals"]]
+    strip: [
+      { open: "jemmia", title: "JEMMIA", cat: "Jewelry • Campaign", count: "8 images", media: [pic("c28a8b"), pic("016410")] },
+      { open: "labid", title: "LABID.studios", cat: "Web design • Website", count: "Landing page", outline: true, media: [pic("f4f8a6")] },
+      { open: "tonny-show", title: "TONYY Show", cat: "Show • Event design", count: "27 images", media: [tonyyCover] },
+      { open: "harpers-bazaar", title: "Harper’s Bazaar", cat: "Editorial • Still life", count: "7 images", media: [pic("1e39e9"), pic("87dcd9")] }
     ],
     categories: [
-      ["Web Design", ["labid"]],
-      ["Brands & Visual", ["tonny-show", "branding"]],
-      ["Magazine", ["hublot", "harpers-bazaar"]],
-      ["Retouching", ["jemmia", "cao-fine", "ngoc-tham", "chi-pu-beauty"]]
+      { name: "Web Design", cols: 1, ratio: "860/484", tiles: [T("labid", "LABID.studios", "Website", "Web Designer", pic("f4f8a6"))] },
+      { name: "Brands & Visual", cols: 3, ratio: "360/430", tiles: [
+        T("tonny-show", "TONYY Show", "Winter–Spring", "Visual Designer · Show Production, A–Z", pic("df041e", [0.471, 1, 0.29, 0], "ab32be")),
+        T("branding", "LABID.studios", "Logo design", "Logo Designer", pic("5b3107")),
+        T("branding", "N’Archive", "Logo design", "Logo Designer", pic("e2a081"))] },
+      { name: "Magazine", cols: 2, ratio: "550/470", tiles: [
+        T("hublot", "HUBLOT", "WOW Magazine", "Art Assistant", pic("d68bd0")),
+        T("harpers-bazaar", "Harper’s Bazaar", "Echoes of Olympus", "Assistant Art Director", pic("758b43"))] },
+      { name: "Retouching", cols: 3, ratio: "360/430", tiles: [
+        T("jemmia", "JEMMIA", "Phúc Duyên Khởi Vận, Ace of Fire", "High-end Jewelry Retoucher", pic("c28a8b")),
+        T("cao-fine", "CAO Fine Jewellery", "Oriental Flourish", "Retoucher", pic("2a962c")),
+        T("ngoc-tham", "Ngọc Thẩm Jewelry", "Sắc Hương Độc Bản", "Retoucher", pic("5bada6")),
+        T("chi-pu-beauty", "Chi Pu", "Beauty portraits", "Beauty Retoucher", pic("2c2777"))] }
     ],
-    // the four cards of the sliding strip: [slug, images shown side by side, label]
-    featured: [
-      ["labid", ["labid-still-2"], "Web design • Website"],
-      ["tonny-show", null, "Show • Event design"],
-      ["harpers-bazaar", null, "Editorial • Still life"],
-      ["jemmia", null, "Jewelry • Campaign"]
-    ]
+    // [heading, note, tiles with their width: "wide" | "c4" (four a row) | "c2" (two a row) | "" (three a row)]
+    groups: [
+      ["Web Design", "Website & UI design", [["labid", "wide", "f4f8a6", "Website"]]],
+      ["Jewelry Brands", "Campaign & product retouching", [["cao-fine", "wide", "29e2c2"], ["jemmia", "", "c28a8b"], ["ngoc-tham", "", "5bada6"], ["pnj", "", "fc6c4f"]]],
+      ["Fashion & Beauty Retouching", "Lookbook, beauty & product", [["le-thanh-hoa", "", "584bc7"], ["glamdoll", "", "b1af0f"], ["that", "", "4daf76"], ["paulas-choice", "", "8352ca"], ["chi-pu-beauty", "", "2c2777"], ["cocolens", "", "c72e47"]]],
+      ["Editorial Fashion", "Magazine & test shoots", [["harpers-bazaar", "c4", "758b43"], ["hublot", "c4", "d68bd0"], ["nhu-nguyet", "c4", "314b7a"], ["dana-phuong-oanh", "c4", "a202db"], ["karina", "", "da8bc6"], ["minimal-polina", "", "696c40"], ["sandra", "", "c86d86"]]],
+      ["Branding & Visual", "Show identity, logos & social posts", [["tonny-show", "wide", "df041e", null, "ab32be"], ["branding", "c2", "e2a081"], ["design-social", "c2", "465112"]]]
+    ].map(function (g) {
+      return [g[0], g[1], g[2].map(function (r) {
+        var p = by[r[0]];
+        var names = { branding: ["Branding", "Logo collection", "Logo Designer"], "design-social": ["Social Media Design", "Posts & layouts", "Graphic Designer"] }[r[0]];
+        return { open: r[0], size: r[1], media: pic(r[2], 0, r[4]), title: names ? names[0] : p.title, sub: names ? names[1] : (r[3] || p.sub), role: names ? names[2] : p.role };
+      })];
+    })
   };
-  var pick = { "tonny-show": [1, 2, 3], "harpers-bazaar": [0, 1], "jemmia": [3, 4] };
-  window.UX.featured.forEach(function (f) {
-    if (!f[1]) f[1] = pick[f[0]].map(function (i) { return by[f[0]].images[i]; });
-    else f[1] = f[1].map(function (k) { return IMG[k]; });
-  });
 
-  // skill galleries: leave out images of the projects that are no longer shown
-  var removed = /\/(anjo|datt|mooris|thuy-design|brian|red-obsession)\//;
-  var keep = function (k) { return IMG[k] && !removed.test(IMG[k].t); };
-  var all = function (slug) { return by[slug].images.map(function (im, i) { var k = slug + "-" + i; IMG[k] = im; return k; }); };
-  var old = {};
-  S.expertise.forEach(function (e) { old[e.slug] = e.gallery.filter(keep); });
-
+  // the four skill cards: title when open, title when narrow, and the picture layout inside each card
+  var grid = function (hashes, xs, ys, w, h) { return hashes.map(function (k, i) { return [k, xs[i % xs.length], ys[Math.floor(i / xs.length)], w, h]; }); };
   S.expertise = [
-    { slug: "web-design", t: "UX/UI & Web Design", img: "labid-card",
-      d: "Website layouts and UI design in Figma — structure, type and color.",
-      gallery: all("labid") },
-    { slug: "retouching", t: "Retouching", img: all("chi-pu-beauty")[0],
-      d: "Retouching for beauty, fashion and jewelry — clean skin, fabric and metal, with a natural result.",
-      gallery: old.retouching },
-    { slug: "design-social", t: "Design & Social", img: all("tonny-show")[1],
-      d: "Posters, invitations, LED screen visuals and social media layouts that carry a campaign across every channel.",
-      gallery: old["design-social"] },
-    { slug: "art-direction", t: "Assistant Art Director", img: all("harpers-bazaar")[4],
-      d: "Concepts, mood boards and styling that turn a client brief into one clear look and feel.",
-      gallery: all("harpers-bazaar").concat(all("hublot"), all("test-shoots")) }
+    { open: "labid", t: "UX/UI & Web Design", short: "UX/UI &\nWeb Design", d: "Website layouts and UI design in Figma — structure, type and color.",
+      comp: { w: 616, h: 616, boxes: grid(["877aeb", "3c3c9a", "e53cf5"], [0, 205, 410], [0], 206, 616), welcome: true } },
+    { open: "retouching", t: "Retouching", short: "Retouching", d: "Retouching for beauty, fashion and jewelry — clean skin, fabric and metal, with a natural result.",
+      cover: "2c2777" },
+    { open: "design-social", t: "Design & Social", short: "Design &\nSocial", d: "Posters, invitations, LED screen visuals and social media layouts that carry a campaign across every channel.",
+      comp: { w: 616, h: 616, boxes: grid(["60144e", "51fb05", "20f053", "1490ca", "0d665d", "e51db7", "fdbe47", "c064cd", "9b6bec", "f43d21", "7e4176", "da4d65", "d7c4af", "bc446e"], [0, 88, 177, 265, 354, 443, 531], [0, 110], 85, 106)
+        .concat([["567460", 0, 220, 216, 270], ["0014c8", 177, 220, 203, 270], ["81bf02", 344, 220, 272, 270], ["a0cf42", 0, 494, 306, 122], ["c6f108", 310, 494, 306, 122]]) } },
+    { open: "art-direction", t: "Assistant Art Director", short: "Assistant Art\nDirector", d: "Concepts, mood boards and styling that turn a client brief into one clear look and feel.",
+      comp: { w: 746, h: 616, boxes: grid(["758b43", "1e39e9", "becc38", "87dcd9", "763f0f", "5c9c5e"], [0, 250, 500], [0, 308], 246, 308) } }
   ];
 
-  S.brands = S.brands.filter(function (b) { return ["anjo", "mooris", "datt"].indexOf(b[1]) < 0; });
+  S.brands = S.brands.filter(function (b) { return by[b[1]]; });
   S.footWord = "Thanh Huyen";
 })();

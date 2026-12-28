@@ -7,27 +7,28 @@
   var by = {};
   window.PROJECTS.forEach(function (p) { by[p.slug] = p; });
 
-  function tile(slug, big) {
-    var p = by[slug], im = p.images[p.cover] || p.images[0];
-    return '<a class="tile' + (big ? " big" : "") + (slug === "branding" ? " logo" : "") + '" href="#project/' + slug + '" data-open="' + slug + '">' +
-      '<span class="ph">' + (big && slug === "tonny-show" ? p.images.slice(1, 4) : [im]).map(function (m) {
-        return '<img src="' + (big ? m.f : m.t) + '" alt="' + esc(p.title) + '" loading="lazy">';
-      }).join("") + "</span>" +
-      '<span class="meta"><span><b>' + esc(p.title) + "</b><small>" + esc(p.sub) + "</small></span>" +
-      '<span><b>' + esc(p.role) + '</b><em>NARC STUDIO</em></span></span></a>';
+  var view = window.FGView;
+  function media(m, full, alt) {
+    return view.picture(m.h, m.crop, false, full, alt) + (m.over ? view.picture(m.over, 0, true, true, "") : "");
+  }
+  function tile(t, ratio, big) {
+    return '<a class="tile ' + (t.size || "") + (big ? " big" : "") + '" href="#project/' + t.open + '" data-open="' + t.open + '">' +
+      '<span class="ph"' + (ratio ? ' style="aspect-ratio:' + ratio + '"' : "") + ">" + media(t.media, t.size === "wide" || !!ratio, t.title) + "</span>" +
+      '<span class="meta"><span><b>' + esc(t.title) + "</b><small>" + esc(t.sub) + "</small></span>" +
+      '<span><b>' + esc(t.role) + '</b><em>NARC STUDIO</em></span></span></a>';
   }
 
   /* ── category pop-ups ── */
   var cat = $("#cat"), all = $("#all");
   function lock() { document.documentElement.style.overflow = cat.open || all.open || $("#proj").open ? "hidden" : ""; }
-  $("#filters").innerHTML = UX.categories.map(function (c, i) { return '<button data-cat="' + i + '">' + esc(c[0]) + "</button>"; }).join("");
+  $("#filters").innerHTML = UX.categories.map(function (c, i) { return '<button data-cat="' + i + '">' + esc(c.name) + "</button>"; }).join("");
   $("#filters").addEventListener("click", function (e) {
     var b = e.target.closest("button"); if (!b) return;
     var c = UX.categories[+b.dataset.cat];
-    $("#catTitle").textContent = c[0];
-    $("#catList").innerHTML = c[1].map(function (s) { return tile(s); }).join("");
-    $("#catList").dataset.n = c[1].length;
-    cat.showModal(); lock();
+    $("#catTitle").textContent = c.name;
+    $("#catList").innerHTML = c.tiles.map(function (t) { return tile(t, c.ratio, c.cols < 3); }).join("");
+    $("#catList").dataset.n = c.cols;
+    cat.showModal(); cat.scrollTop = 0; lock();
   });
   $("#catClose").addEventListener("click", function () { cat.close(); });
   cat.addEventListener("click", function (e) { if (e.target === cat) cat.close(); });
@@ -35,9 +36,8 @@
 
   /* ── all projects ── */
   $("#allList").innerHTML = UX.groups.map(function (g, n) {
-    var hero = n === 0 || n === 1 || n === 4;
     return '<section class="group"><div class="group-head"><h3>0' + (n + 1) + " — " + esc(g[0]) + "</h3><p>" + esc(g[1]) + "</p></div>" +
-      '<div class="group-grid">' + g[2].map(function (s, i) { return tile(s, hero && i === 0); }).join("") + "</div></section>";
+      '<div class="group-grid">' + g[2].map(function (t) { return tile(t); }).join("") + "</div></section>";
   }).join("");
   $("#moreBtn").addEventListener("click", function () { all.showModal(); all.scrollTop = 0; lock(); });
   $("#allBack").addEventListener("click", function () { all.close(); });
@@ -46,12 +46,11 @@
 
   /* ── sliding strip: moves on its own, stops under the pointer, can be dragged ── */
   var strip = $("#strip"), rail = $("#rail");
-  var cards = UX.featured.map(function (f) {
-    var p = by[f[0]];
-    return '<a class="slide" href="#project/' + p.slug + '" data-open="' + p.slug + '" draggable="false">' +
-      '<span class="shot">' + f[1].map(function (im) { return '<img src="' + (f[1].length === 1 ? im.f : im.t) + '" alt="" draggable="false">'; }).join("") +
-      '<span class="count">' + p.images.length + (p.slug === "labid" ? " screens" : " images") + "</span></span>" +
-      "<h3>" + esc(p.title) + '</h3><p class="cat">' + esc(f[2]) + "</p></a>";
+  var cards = UX.strip.map(function (c) {
+    return '<a class="slide" href="#project/' + c.open + '" data-open="' + c.open + '" draggable="false">' +
+      '<span class="shot">' + c.media.map(function (m) { return "<span>" + media(m, c.media.length === 1, "") + "</span>"; }).join("") +
+      '<span class="count' + (c.outline ? " outline" : "") + '">' + esc(c.count) + "</span></span>" +
+      "<h3>" + esc(c.title) + '</h3><p class="cat">' + esc(c.cat) + "</p></a>";
   }).join("");
   rail.innerHTML = cards + cards + cards;
 

@@ -3,11 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- phones keep their own layout until the mobile pass -->
+<script>if (matchMedia("(max-width: 960px)").matches) location.replace("m.html" + location.hash);</script>
 <title>Thanh Huyen — UX/UI Designer</title>
 <meta name="description" content="Portfolio of Thanh Huyen, UX/UI Designer — web design, retouching, art direction, photography and design for fashion, jewelry and beauty brands.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&family=Instrument+Sans:wght@400;500;600;700&family=Libre+Caslon+Display&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/style.css">
 <link rel="stylesheet" href="assets/ux.css">
 <link rel="stylesheet" href="assets/hero-motion.css">
@@ -141,12 +143,12 @@
 
 <!-- ALL PROJECTS -->
 <dialog id="all" aria-labelledby="allTitle">
-  <div class="proj-bar"><button class="back-btn" id="allBack">← Back</button></div>
+  <div class="proj-bar"><button class="back-btn" id="allBack">← Back</button><nav class="pill pill-in" aria-label="Primary"><a href="#top" data-go="top">Home</a><a href="#work" data-go="work" class="active">Projects</a><a href="#about" data-go="about">About</a><a href="#contact" data-go="contact">Contact</a></nav></div>
   <div class="proj-body">
     <header class="proj-head">
       <p class="label">Selected work</p>
       <h2 id="allTitle">All Projects</h2>
-      <p class="proj-blurb">Projects across web, fashion, jewelry, beauty and design, with my position on each one.</p>
+      <p class="proj-blurb">21 projects across web, fashion, jewelry, beauty and design, with my position on each one.</p>
     </header>
     <div id="allList"></div>
   </div>
@@ -156,7 +158,9 @@
 <dialog id="proj" aria-labelledby="projTitle">
   <div class="proj-bar">
     <button class="back-btn" id="projBack"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M14 8H2M7 3 2 8l5 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Back</button>
+    <nav class="pill pill-in" aria-label="Primary"><a href="#top" data-go="top">Home</a><a href="#work" data-go="work" class="active">Projects</a><a href="#about" data-go="about">About</a><a href="#contact" data-go="contact">Contact</a></nav>
   </div>
+  <div id="fgHero"></div>
   <div class="proj-body">
     <header class="proj-head">
       <p class="label" id="projTags"></p>
@@ -178,7 +182,8 @@
 </dialog>
 
 <script src="assets/config.js"></script>
-<script src="assets/projects.js"></script>
+<script src="assets/figma-data.js"></script>
+<script src="assets/pages.js"></script>
 <script src="assets/ux-data.js"></script>
 <script src="assets/app.js"></script>
 <script src="assets/ux.js"></script>
