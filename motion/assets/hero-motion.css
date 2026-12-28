@@ -1,0 +1,21 @@
+/* Scroll-driven first screen. Desktop only: without html.motion the page keeps the static header. */
+.hero-l h2 { font-size: clamp(24px, 2.8vw, 40px); font-weight: 600; letter-spacing: -.02em; line-height: 1.1; margin-bottom: 14px; }
+.hero-l { top: calc(var(--hh) * .435); }
+.hero-read, .hero-tick { display: none; }
+
+html.motion .hero-track { height: calc(var(--hh) * 3.5); }   /* one screen plus 2.5 screens of travel */
+html.motion .hero { position: sticky; top: 0; }
+html.motion .wm, html.motion .hero-l, html.motion .hero-r, html.motion .hero-foot { will-change: transform, opacity; }
+html.motion .cutout { transform-origin: 50% 6%; will-change: transform; }
+
+html.motion .hero-read { position: absolute; z-index: 3; left: 52%; top: 0; bottom: 0; width: min(600px, 42%); display: flex; flex-direction: column; justify-content: center; gap: 22px; opacity: 0; }
+.hero-read h3 { font-size: clamp(28px, 3.4vw, 49px); font-weight: 600; letter-spacing: -.02em; }
+.hero-read p { font-size: clamp(18px, 2.1vw, 30px); font-weight: 500; line-height: 1.38; letter-spacing: -.012em; }
+.hero-read span { opacity: .28; }
+
+html.motion .hero-tick { display: block; position: absolute; z-index: 3; left: 50%; bottom: 24px; width: 64px; height: 2px; margin-left: -32px; border-radius: 4px; overflow: hidden; background: rgba(26, 30, 42, .1); opacity: 0; }
+.hero-tick i { position: absolute; inset: 0; background: #1a1e2a; transform-origin: left; transform: scaleX(0); }
+
+/* My Best Projects rises over the first screen: full width, rounded top */
+html.motion .work-sec { position: relative; z-index: 3; margin-top: -16px; padding-inline: 0; }
+html.motion .work { border-radius: 16px; }
