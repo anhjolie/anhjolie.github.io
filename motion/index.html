@@ -9,6 +9,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/ux.css">
 <link rel="stylesheet" href="assets/hero-motion.css">
 </head>
 <body>
@@ -46,31 +47,49 @@
     <div class="work">
       <h2 class="big">My Best Projects</h2>
       <div class="work-top">
-        <p>Fashion campaigns, jewelry and watch visuals, beauty portraits and show design — a selection from 2025 – 2026.</p>
+        <p>Web design, brand visuals, magazine work and retouching — selected work from 2025–2026.</p>
         <button class="chip-btn" id="moreBtn">See More Projects <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M2 8h12M9 3l5 5-5 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       </div>
-      <div class="filters" id="filters" role="tablist" aria-label="Filter projects"></div>
-      <div class="grid" id="grid"></div>
+      <div class="filters" id="filters" aria-label="Project categories"></div>
+      <div class="strip" id="strip"><div class="rail" id="rail"></div></div>
+      <div class="arrows"><button id="prevCard" aria-label="Previous project">‹</button><button id="nextCard" aria-label="Next project">›</button></div>
     </div>
   </section>
 
   <!-- ABOUT -->
   <section class="about" id="about">
     <div class="wrap about-grid">
-      <div class="about-l reveal">
-        <p class="label">(About me)</p>
-        <h2>Where fashion, jewelry and beauty meet careful craft</h2>
-        <ul class="facts">
-          <li><b>23</b><span>featured projects</span></li>
-          <li><b>15+</b><span>brands &amp; designers</span></li>
-          <li><b>4</b><span>disciplines</span></li>
-        </ul>
+      <div class="cv reveal">
+        <h2>Experience</h2>
+        <dl>
+          <dt>2025 – Jul 2026</dt>
+          <dd><b>Visual Designer &amp; Retoucher at NARC Studio</b>LABID.studios | Web Designer<br>TONYY Show | Visual Designer<br>Harper’s Bazaar VN | Assistant Art Director<br>JEMMIA Diamond | Jewelry Retouching</dd>
+          <dt>2024 – 2025</dt>
+          <dd><b>Graphic Design Intern at DPRO Communications</b>Social media visuals, banners and digital ads<br>Photo retouching and page layouts</dd>
+        </dl>
+        <h2>Education</h2>
+        <dl>
+          <dt>Sep 2026</dt>
+          <dd><b>UX/UI Design Course at Telos Academy</b>3 months | Certificate for top academic performance</dd>
+          <dt>2022 – 2024</dt>
+          <dd><b>Graphic Design at FPT Polytechnic College</b>Multimedia / Communication</dd>
+        </dl>
+        <h2>Skills and Tools</h2>
+        <dl class="tight">
+          <dt>Skills</dt><dd>Retouching, Graphic Design, UX/UI Design, AI (Claude)</dd>
+          <dt>Tools</dt><dd>Photoshop, Illustrator, Figma, Capture One, CapCut</dd>
+        </dl>
+        <h2>Language</h2>
+        <dl class="tight">
+          <dt>Vietnamese</dt><dd>Native</dd>
+          <dt>English</dt><dd>Working proficiency</dd>
+        </dl>
       </div>
       <div class="about-r reveal">
         <figure class="about-photo"><img src="assets/avatar.png" width="484" height="1600" alt="Thanh Huyen (Jolie)" loading="lazy"></figure>
-        <p>Hello, I’m <span id="aboutName">Thanh Huyen</span> — but everyone calls me <span id="aboutNick">Jolie</span>. I’m a retoucher, photographer and art director working across fashion, jewelry and beauty. I love the moment an image stops being “almost there” and starts to feel inevitable: the right light on a gemstone, the fall of a silk hem, the color that holds a whole campaign together.</p>
-        <p>My work spans brand campaigns, lookbooks, editorial stills, runway-show visuals and social design. Whatever the format, I care about the same things — a clear idea, careful execution, and images that feel unmistakably like the brand they belong to.</p>
-        <p>I’ve been lucky to collaborate with jewelers, fashion labels, beauty brands and designers, and I’m always keen to take on the next story worth telling.</p>
+        <p class="bio">Composing visual narratives in digital space. UX/UI designer with a strong base in high-end commercial retouching and graphic design. I design web interfaces in Figma, blending refined visual craft with modern interface thinking for editorial, beauty, fashion and fine-jewelry brands.</p>
+        <h2>Contact</h2>
+        <dl class="tight" id="aboutContact"></dl>
       </div>
     </div>
   </section>
@@ -80,7 +99,7 @@
     <div class="wrap">
       <div class="head-row reveal">
         <div><p class="label">(What I do)</p><h2>Skills I Bring to Every Project</h2></div>
-        <p class="side-note">From a single retouched frame to a full campaign, here is what I can do for you.</p>
+        <div class="head-side"><p class="side-note">Interface design in Figma, backed by a strong base in retouching and art direction.</p><div class="arrows"><button id="prevSkill" aria-label="Previous skill">‹</button><button id="nextSkill" aria-label="Next skill">›</button></div></div>
       </div>
       <div class="cards" id="expertise"></div>
     </div>
@@ -91,17 +110,6 @@
     <div class="wrap">
       <p class="label reveal">(Brands &amp; clients)</p>
       <p class="clients-list reveal" id="clients"></p>
-    </div>
-  </section>
-
-  <!-- FAQ -->
-  <section class="faq">
-    <div class="wrap faq-grid">
-      <div class="reveal">
-        <h2>Frequently Asked Questions</h2>
-        <p class="side-note">Here are some common questions along with my answers.</p>
-      </div>
-      <div class="acc reveal" id="faq"></div>
     </div>
   </section>
 
@@ -122,6 +130,27 @@
     </footer>
   </section>
 </main>
+
+<!-- CATEGORY -->
+<dialog id="cat" aria-labelledby="catTitle">
+  <div class="cat-box">
+    <div class="cat-head"><h2 id="catTitle"></h2><button id="catClose" aria-label="Close">✕</button></div>
+    <div class="cat-list" id="catList"></div>
+  </div>
+</dialog>
+
+<!-- ALL PROJECTS -->
+<dialog id="all" aria-labelledby="allTitle">
+  <div class="proj-bar"><button class="back-btn" id="allBack">← Back</button></div>
+  <div class="proj-body">
+    <header class="proj-head">
+      <p class="label">Selected work</p>
+      <h2 id="allTitle">All Projects</h2>
+      <p class="proj-blurb">Projects across web, fashion, jewelry, beauty and design, with my position on each one.</p>
+    </header>
+    <div id="allList"></div>
+  </div>
+</dialog>
 
 <!-- PROJECT GALLERY -->
 <dialog id="proj" aria-labelledby="projTitle">
@@ -150,7 +179,9 @@
 
 <script src="assets/config.js"></script>
 <script src="assets/projects.js"></script>
+<script src="assets/ux-data.js"></script>
 <script src="assets/app.js"></script>
+<script src="assets/ux.js"></script>
 <script src="assets/hero-motion.js"></script>
 </body>
 </html>

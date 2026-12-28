@@ -19,7 +19,7 @@
     return '<span class="ln">' + esc(l) + (i === S.heroLines.length - 1 ? '<span class="c">©</span>' : "") + "</span>";
   }).join("");
   $("#wordmark").setAttribute("aria-label", "I’m " + S.name);
-  $("#bigWord").innerHTML = '<span>' + esc(S.footWord) + '</span><span class="c">©</span>';
+  $("#bigWord").innerHTML = '<span>' + esc(S.footWord) + '</span>';
   var aboutName = $("#aboutName"); if (aboutName) aboutName.textContent = S.name;
   var aboutNick = $("#aboutNick"); if (aboutNick) aboutNick.textContent = S.nickname;
   var mail = $("#mailBtn");
@@ -27,7 +27,6 @@
   var soc = [];
   if (S.instagram) soc.push(["Instagram", S.instagram]);
   if (S.behance) soc.push(["Behance", S.behance]);
-  if (S.phone) soc.push([S.phone, "tel:" + S.phone.replace(/\s/g, "")]);
   $("#socials").innerHTML = soc.map(function (s) { return '<li><a href="' + esc(s[1]) + '" target="_blank" rel="noopener">' + esc(s[0]) + "</a></li>"; }).join("");
 
   /* ── brands: typographic list ── */
@@ -57,39 +56,6 @@
       ? '<a class="card-x reveal" href="#project/skill-' + e.slug + '" data-open="skill-' + e.slug + '">' + inner + "</a>"
       : '<article class="card-x reveal">' + inner + "</article>";
   }).join("");
-
-  /* ── faq ── */
-  $("#faq").innerHTML = S.faq.map(function (f, i) {
-    return "<details" + (i === 0 ? " open" : "") + "><summary>" + esc(f.q) + "</summary><p>" + esc(f.a) + "</p></details>";
-  }).join("");
-  $$("#faq details").forEach(function (d) {
-    d.addEventListener("toggle", function () { if (d.open) $$("#faq details").forEach(function (o) { if (o !== d) o.open = false; }); });
-  });
-
-  /* ── work grid ── */
-  var filter = "all", expanded = false;
-  var fEl = $("#filters"), gEl = $("#grid"), moreBtn = $("#moreBtn");
-  fEl.innerHTML = C.map(function (c) { return '<button role="tab" data-f="' + c[0] + '" aria-selected="' + (c[0] === "all") + '">' + esc(c[1]) + "</button>"; }).join("");
-
-  function renderGrid() {
-    var list = P.filter(function (p) { return filter === "all" || p.cats.indexOf(filter) > -1; });
-    var shown = expanded ? list : list.slice(0, INITIAL);
-    gEl.innerHTML = shown.map(function (p) {
-      var c = cover(p);
-      return '<a class="card reveal" href="#project/' + p.slug + '" data-open="' + p.slug + '">' +
-        '<div class="card-media"><img src="' + c.t + '" width="' + c.w + '" height="' + c.h + '" alt="' + esc(p.title) + '" loading="lazy"><span class="count">' + p.images.length + ' images</span></div>' +
-        "<h3>" + esc(p.title) + '</h3><p class="cat">' + p.tags.map(esc).join(" • ") + "</p></a>";
-    }).join("");
-    moreBtn.hidden = expanded || list.length <= INITIAL;
-    observe();
-  }
-  fEl.addEventListener("click", function (e) {
-    var b = e.target.closest("button"); if (!b) return;
-    filter = b.dataset.f; expanded = false;
-    $$("button", fEl).forEach(function (x) { x.setAttribute("aria-selected", x === b); });
-    renderGrid();
-  });
-  moreBtn.addEventListener("click", function () { expanded = true; renderGrid(); });
 
   /* ── scroll reveal + nav spy ── */
   var io = "IntersectionObserver" in window ? new IntersectionObserver(function (es) {
@@ -176,5 +142,5 @@
     else if (dlg.open) { pushed = false; dlg.close(); }   // browser Back closes the project
   });
 
-  renderGrid(); observe(); fromHash();
+  observe(); fromHash();
 })();

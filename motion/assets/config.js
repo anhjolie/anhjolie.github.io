@@ -11,7 +11,7 @@ window.SITE = {
   email: "htthuyen1999@gmail.com",   // button stays hidden if empty
   instagram: "https://www.instagram.com/j.anhh11/",   // leave "" to hide
   behance: "https://www.behance.net/anhjolie99",      // leave "" to hide
-  phone: "",                    // optional, leave "" to hide
+  phone: "0933 117 380",        // shown in the About contact block only
   available: true,
 
   // [name shown, project it opens]
