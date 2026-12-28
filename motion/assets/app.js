@@ -11,7 +11,7 @@
   var INITIAL = 6;
 
   /* ── personal details from config ── */
-  document.title = S.name + " — UX/UI Designer";
+  document.title = S.name + " — Web & Graphic Designer";
   var copy = "© " + S.name + " " + S.year;
   $("#copy").textContent = copy; $("#footName").textContent = copy;
   // giant hero title: one block per line, © after the last one
