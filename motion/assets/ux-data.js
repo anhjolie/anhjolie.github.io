@@ -22,10 +22,10 @@
 
   window.UX = {
     strip: [
-      { open: "jemmia", title: "JEMMIA", cat: "Jewelry • Campaign", count: "8 images", media: [pic("c28a8b"), pic("016410")] },
+      { open: "jemmia", title: "JEMMIA", cat: "Jewelry • Campaign", count: "8 images", media: [pic("c28a8b", [1, 0.9, 0, 0]), pic("016410", [0.8889, 1, 0, 0])] },
       { open: "labid", title: "LABID.studios", cat: "Web design • Website", count: "Landing page", outline: true, media: [pic("f4f8a6")] },
       { open: "tonny-show", title: "TONYY Show", cat: "Show • Event design", count: "27 images", media: [tonyyCover] },
-      { open: "harpers-bazaar", title: "Harper’s Bazaar", cat: "Editorial • Still life", count: "7 images", media: [pic("1e39e9"), pic("87dcd9")] }
+      { open: "harpers-bazaar", title: "Harper’s Bazaar", cat: "Editorial • Still life", count: "7 images", media: [pic("1e39e9", [1, 0.9, 0, 0.1]), pic("758b43", [1, 0.9, 0, 0.1])] }
     ],
     categories: [
       { name: "Web Design", cols: 1, ratio: "860/484", tiles: [T("labid", "LABID.studios", "Website", "Web Designer", pic("f4f8a6"))] },

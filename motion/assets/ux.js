@@ -9,7 +9,7 @@
 
   var view = window.FGView;
   function media(m, full, alt) {
-    return view.picture(m.h, m.crop, false, full, alt) + (m.over ? view.picture(m.over, 0, true, true, "") : "");
+    return view.picture(m.h, m.crop, false, full, alt) + (m.over ? '<i class="dim"></i>' + view.picture(m.over, 0, true, true, "") : "");
   }
   function tile(t, ratio, big) {
     return '<a class="tile ' + (t.size || "") + (big ? " big" : "") + '" href="#project/' + t.open + '" data-open="' + t.open + '">' +
@@ -48,7 +48,7 @@
   var strip = $("#strip"), rail = $("#rail");
   var cards = UX.strip.map(function (c) {
     return '<a class="slide" href="#project/' + c.open + '" data-open="' + c.open + '" draggable="false">' +
-      '<span class="shot">' + c.media.map(function (m) { return "<span>" + media(m, c.media.length === 1, "") + "</span>"; }).join("") +
+      '<span class="shot">' + c.media.map(function (m) { return "<span>" + media(m, true, "") + "</span>"; }).join("") +
       '<span class="count' + (c.outline ? " outline" : "") + '">' + esc(c.count) + "</span></span>" +
       "<h3>" + esc(c.title) + '</h3><p class="cat">' + esc(c.cat) + "</p></a>";
   }).join("");
@@ -57,7 +57,7 @@
   var calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
   var x = 0, goal = null, over = false, drag = null, moved = false, last = 0;
   function set() { var w = rail.scrollWidth / 3; return w || 1; }
-  function step() { var s = rail.querySelector(".slide"); return s.offsetWidth + 20; }
+  function step() { var s = rail.querySelector(".slide"); return s.offsetWidth + (parseFloat(getComputedStyle(rail).columnGap) || 20); }
   function draw() {
     var w = set();
     while (x <= -2 * w) { x += w; if (goal !== null) goal += w; if (drag) drag.from += w; }
